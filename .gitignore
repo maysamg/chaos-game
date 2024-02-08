@@ -4,10 +4,10 @@ target/
 !**/src/test/**/target/
 
 ### IntelliJ IDEA ###
-.idea
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+../test/.idea
+../test/.idea/jarRepositories.xml
+../test/.idea/compiler.xml
+../test/.idea/libraries/
 *.iws
 *.iml
 *.ipr
