@@ -8,6 +8,7 @@ target/
 ../test/.idea/jarRepositories.xml
 ../test/.idea/compiler.xml
 ../test/.idea/libraries/
+.idea/
 *.iws
 *.iml
 *.ipr
