@@ -9,10 +9,24 @@ This code has been modified with the help from ChatGPT for help with mathematica
 
 
 /**
- * A class that represents an affine transformation in 2D space.
- * The transformation is represented by a 2x2 matrix and a 2D vector.
- * This class implements the Transform2D interface.
- * Which means that transform2d must have functions to be able to transform 2D vectors
+ * <h2>AffineTransformation</h2>
+ *  <p>This class represents linear transformations </p>
+ *  The class deals with linear transformations and considers all linear operations such as:
+ *  rotation, scaling, skewing and translation.
+ *
+ * <p><b>Mathematical explanation:</b>
+ * <p>
+ * An affine transformation is any transformation that preserves collinearity
+ * (i.e., all points lying on a line initially still lie on a line after transformation) and ratios of distances
+ * (e.g., the midpoint of a line segment remains the midpoint after transformation).
+ * In this sense, affine indicates a special class of projective transformations that do not move any objects from
+ * the affine space R^3 to the plane at infinity or conversely. .</p>
+ *  See link for more information about Affine Transformations
+ *  <href=<a href="https://mathworld.wolfram.com/AffineTransformation.html"> At Wolfram Alpha </a>>
+ *<p><b>Usage:</b>
+ * this class implements transform2D interface for beeing able to use matrix and vector for the transformation
+ * this is expressed in matrix multiplication and translation through vector addition
+ * </p>
  */
 public class AffineTransform2D implements Transform2D {
     private Matrix2x2 matrix;
@@ -30,7 +44,9 @@ public class AffineTransform2D implements Transform2D {
     }
 
     /**
-     * Transforms the given 2D point implementing the  actual affine transformation.
+     * This method transforms a 2D point using the affine transformation. and its possible to use the methods
+     * from the superclass <u>Vector2D</u>. this method is possible because vector2D is public and transform is made
+     * abstract in the interface Transform2D.
      *
      * @param point
      * @return

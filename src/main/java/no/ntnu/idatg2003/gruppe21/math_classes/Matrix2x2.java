@@ -1,5 +1,23 @@
 package no.ntnu.idatg2003.gruppe21.math_classes;
-
+/**
+ * <h2>Matrix2x2 class</h2>
+ *  <p>This class represent <u>Vector2D</u>
+ *  which means that this class have the possibility to use the methods from the superclass.
+ *  Complex is responsible for the complex numbers and the methods that are used to calculate the complex numbers.
+ *  and save the real and imaginary part of the complex number in 2 dimentions
+ *
+ *   <p><b>Usage:</b></p>
+ *   <pre>
+ *
+ *   </pre>
+ *
+ *   <p><b>Features:</b></p>
+ *   <ul>
+ *     <li></li>
+ *     <li>Subtraction of two vectors</li>
+ *     <li>Scalar multiplication</li>
+ *   </ul>
+ */
 public class Matrix2x2 {
     private double a00, a01;
     private double a10, a11;
