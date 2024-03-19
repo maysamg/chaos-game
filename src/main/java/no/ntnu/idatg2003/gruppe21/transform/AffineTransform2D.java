@@ -32,25 +32,61 @@ public class AffineTransform2D implements Transform2D {
     private Matrix2x2 matrix;
     private Vector2D vector;
 
-    /**
-     * Constructs a new AffineTransform2D with the given matrix and vector.
-     * it initializes an object of the class with the given matrix and vector
-     * @param matrix
-     * @param vector
-     */
-    public AffineTransform2D(Matrix2x2 matrix, Vector2D vector) {
+    public AffineTransform2D(double a00, double a01, double a10, double a11, double x0, double x1) {
+        this.matrix = new Matrix2x2(a00, a01, a10, a11);
+        this.vector = new Vector2D(x0, x1);
+    }
+
+    public double getA() {
+        return matrix.getA00();
+    }
+
+    public double getB() {
+        return matrix.getA01();
+    }
+
+    public double getC() {
+        return matrix.getA10();
+    }
+
+    public double getD() {
+        return matrix.getA11();
+    }
+
+    public double getE() {
+        return vector.getX0();
+    }
+
+    public double getF() {
+        return vector.getX1();
+    }
+
+    @Override
+    public Vector2D transform(Vector2D point) {
+        return new Vector2D(
+                matrix.getA00() * point.getX0() + matrix.getA01() * point.getX1() + vector.getX0(),
+                matrix.getA10() * point.getX0() + matrix.getA11() * point.getX1() + vector.getX1()
+        );
+    }
+}
+
+
+
+
+
+
+/*
+public class AffineTransform2D implements Transform2D {
+    private Matrix2x2 matrix;
+    private Vector2D vector;
+
+
+    public AffineTransform2D(double doubleParam, double param, double v, double doubleParam1, double param1, double v1) {
         this.matrix = matrix;
         this.vector = vector;
     }
 
-    /**
-     * This method transforms a 2D point using the affine transformation. and its possible to use the methods
-     * from the superclass <u>Vector2D</u>. this method is possible because vector2D is public and transform is made
-     * abstract in the interface Transform2D.
-     *
-     * @param point
-     * @return
-     */
+
     @Override
     public Vector2D transform(Vector2D point) {
         // Implement affine transformation here
@@ -62,3 +98,4 @@ public class AffineTransform2D implements Transform2D {
     }
 
 }
+*/

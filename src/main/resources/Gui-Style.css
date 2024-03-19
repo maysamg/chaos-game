@@ -1,0 +1,18 @@
+
+
+
+#root{
+    -fx-background-color: #7bbd55;
+}
+
+
+#canvas{
+    -fx-background-color: #7e0a0a;
+    -fx-border-color: black;
+    -fx-border-width: 1;
+}
+#buttonBox{
+    -fx-background-color: #2e486b;
+    -fx-border-color: black;
+    -fx-border-width: 1;
+}

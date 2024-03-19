@@ -28,15 +28,25 @@ public class JuliaTransform implements Transform2D {
         this.c = c;
     }
 
+    public Complex getPoint() {
+        return point;
+    }
+
+    public int getC() {
+        return c;
+    }
+
     @Override
     public Vector2D transform(Vector2D point) {
+        Complex z = new Complex(point.subtract(this.point).getX0(), point.subtract(this.point).getX1());
+        double x = z.getX0();
+        double y = z.getX1();
 
-        // Implement Julia transformation here
-        // This is a placeholder as the actual Julia transformation needs a complex formula
-        return new Vector2D(
-                this.point.getRealPart() * point.getX0() - this.c * this.point.getImaginaryPart() * point.getX1(),
-                this.c * this.point.getImaginaryPart() * point.getX0() + this.point.getRealPart() * point.getX1()
-        );
-        // this code has been modified with the help from ChatGPT for help with mathematical expressions
+        double magnitude = Math.sqrt(x * x + y * y);
+
+        double realPart = Math.sqrt((magnitude + x) / 2);
+        double imaginaryPart =  Math.sqrt((magnitude - x) / 2);
+
+        return new Complex(realPart, imaginaryPart);
     }
 }

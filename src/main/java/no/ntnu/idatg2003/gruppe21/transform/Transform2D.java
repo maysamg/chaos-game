@@ -12,7 +12,7 @@ import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
  *     The interface is implemented by classes that represent 2D transformations. such as
  */
 public interface  Transform2D {
-    public abstract Vector2D transform(Vector2D point);
+     Vector2D transform(Vector2D point);
 
 
 

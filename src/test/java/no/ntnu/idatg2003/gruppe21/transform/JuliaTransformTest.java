@@ -17,14 +17,14 @@ import static org.junit.jupiter.api.Assertions.*;
         @Test
         void transform_positiveScenario() {
             // Act
-            Complex complexPoint = new Complex(1, 1);
+            Complex complexPoint = new Complex(0.3 , 0.6);
             JuliaTransform juliaTransform = new JuliaTransform(complexPoint, 1);
-            Vector2D originalPoint = new Vector2D(5, 3);
+            Vector2D originalPoint = new Vector2D(0.4  , 0.2);
             Vector2D transformedPoint = juliaTransform.transform(originalPoint);
 
             // Assert
-            assertEquals(2, transformedPoint.getX0(), "The X component of the transformed point should be correct.");
-            assertEquals(8, transformedPoint.getX1(), "The Y component of the transformed point should be correct.");
+            assertEquals(0.5061178531536732, transformedPoint.getX0(), "The X component of the transformed point should be correct.");
+            assertEquals(0.3951648786024423, transformedPoint.getX1(), "The Y component of the transformed point should be correct.");
 
             // Arrange (Typically used for setup, shown here for demonstration according to your request)
         }
@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.*;
         @Test
         void transform_negativeScenario() {
             // Act
-            Complex complexPoint = new Complex(-1, -1);
+            Complex complexPoint = new Complex(0.1, -1);
             JuliaTransform juliaTransform = new JuliaTransform(complexPoint, -1);
             Vector2D originalPoint = new Vector2D(-2, -3);
             Vector2D transformedPoint = juliaTransform.transform(originalPoint);
