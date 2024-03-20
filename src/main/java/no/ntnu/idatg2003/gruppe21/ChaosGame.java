@@ -40,4 +40,8 @@ public class ChaosGame {
     public ChaosCanvas getCanvas() {
         return canvas;
     }
+
+    public boolean[][] getGrid() {
+        return canvas.getGrid();
+    }
 }

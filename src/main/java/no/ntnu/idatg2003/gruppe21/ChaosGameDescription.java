@@ -7,11 +7,27 @@ import no.ntnu.idatg2003.gruppe21.transform.Transform2D;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * <h2>ChaosGameDescription - a type of controller class</h2>
+ * <p>This class is used to describe the chaos game</p>
+ * <p><b>Usage:</b></p>
+ * <pre> This class serves as a controller class for the chaos game. It is used to describe the chaos game by
+ * containing a list of transformations, and the minimum and maximum coordinates of the canvas.
+ */
 public class ChaosGameDescription {
     private List<Transform2D> transforms;
     private Vector2D minCoords;
     private Vector2D maxCoords;
 
+    /**
+     * <h2>Constructor for the ChaosGameDescription class.<h2/>
+     * <p>It takes a list of transformations and the minimum and maximum,
+     * <p/>
+     *
+     * @param transforms
+     * @param minCoords
+     * @param maxCoords
+     */
     public ChaosGameDescription(List<Transform2D> transforms, Vector2D minCoords, Vector2D maxCoords) {
         this.transforms = transforms;
         this.minCoords = minCoords;
@@ -30,32 +46,5 @@ public class ChaosGameDescription {
         return maxCoords;
     }
 
-    public String toFileFormat() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Affine2D\n");
-        sb.append(minCoords.getX0() + "," + minCoords.getX1() + "\n");
-        sb.append(maxCoords.getX0() + "," + maxCoords.getX1() + "\n");
 
-        for (Transform2D transform : transforms) {
-            AffineTransform2D affine = (AffineTransform2D) transform;
-            sb.append(affine.getA() + "," + affine.getB() + "," + affine.getC() + "," + affine.getD() + "," + affine.getE() + "," + affine.getF() + "\n");
-        }
-
-        return sb.toString();
-    }
-
-    public static ChaosGameDescription fromFileFormat(String fileContent) {
-        String[] lines = fileContent.split("\n");
-        Vector2D minCoords = new Vector2D(Double.parseDouble(lines[1].split(",")[0]), Double.parseDouble(lines[1].split(",")[1]));
-        Vector2D maxCoords = new Vector2D(Double.parseDouble(lines[2].split(",")[0]), Double.parseDouble(lines[2].split(",")[1]));
-
-        List<Transform2D> transforms = java.util.stream.IntStream.range(3, lines.length)
-                .mapToObj(i -> {
-                    String[] params = lines[i].split(",");
-                    return new AffineTransform2D(Double.parseDouble(params[0]), Double.parseDouble(params[1]), Double.parseDouble(params[2]), Double.parseDouble(params[3]), Double.parseDouble(params[4]), Double.parseDouble(params[5]));
-                })
-                .collect(Collectors.toList());
-
-        return new ChaosGameDescription(transforms, minCoords, maxCoords);
-    }
 }
