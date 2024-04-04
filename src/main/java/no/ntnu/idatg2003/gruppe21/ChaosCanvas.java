@@ -13,11 +13,13 @@ public class ChaosCanvas {
     private boolean[][] grid;
 
     public ChaosCanvas(int width, int height, Vector2D minCoords, Vector2D maxCoords) {
+        this.grid = new boolean[width][height];
         this.width = width;
         this.height = height;
         this.canvas = new int[width][height];
         this.minCoords = minCoords;
         this.maxCoords = maxCoords;
+
 
         double scaleX = (width - 1) / (maxCoords.getX0() - minCoords.getX0());
         double scaleY = (height - 1) / (maxCoords.getX1() - minCoords.getX1());
@@ -25,6 +27,14 @@ public class ChaosCanvas {
         double translateY = -minCoords.getX1();
 
         this.transformCoordsToIndices = new AffineTransform2D(scaleX, 0, 0, scaleY, translateX, translateY);
+
+
+
+
+
+
+
+
     }
 
     public void putPixel(Vector2D point) {
@@ -33,6 +43,7 @@ public class ChaosCanvas {
         int j = (int) Math.round(index.getX1());
         if (i >= 0 && i < width && j >= 0 && j < height) {
             canvas[i][j]++;
+            grid[i][j] = true;
         }
     }
 
