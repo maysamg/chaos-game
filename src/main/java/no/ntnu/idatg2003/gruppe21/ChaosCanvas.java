@@ -10,6 +10,7 @@ public class ChaosCanvas {
     private Vector2D minCoords;
     private Vector2D maxCoords;
     private AffineTransform2D transformCoordsToIndices;
+    private boolean[][] grid;
 
     public ChaosCanvas(int width, int height, Vector2D minCoords, Vector2D maxCoords) {
         this.width = width;
@@ -53,5 +54,33 @@ public class ChaosCanvas {
                 canvas[i][j] = 0;
             }
         }
+    }
+    public int getHeight() {
+        // Returner høyden av canvaset, som sannsynligvis er antallet rader i din 2D-tabell.
+        return height; // Hvis 'height' er navnet på variabelen som holder på høyden.
+    }
+
+    public int getWidth() {
+        // Returner bredden av canvaset, som sannsynligvis er antallet kolonner i din 2D-tabell.
+        return width; // Hvis 'width' er navnet på variabelen som holder på bredden.
+    }
+
+    public int getValueAt(int i, int j) {
+        // Returner verdien på canvaset ved de gitte indeksene.
+        // Sørg for å gjøre en gyldighetssjekk for indeksene i og j før du henter ut verdien for å unngå ArrayIndexOutOfBoundsException.
+        if (i >= 0 && i < height && j >= 0 && j < width) {
+            return canvas[i][j]; // Hvis 'canvas' er navnet på din 2D-tabell av piksler.
+        } else {
+            // Håndter muligheten for ugyldige indekser, for eksempel ved å returnere en standardverdi eller kaste en egen Exception.
+            return 0; // Eller håndter feilen på en annen passende måte.
+        }
+    }
+
+    public boolean[][] getGrid() {
+        return grid;
+    }
+
+    public void setGrid(boolean[][] grid) {
+        this.grid = grid;
     }
 }

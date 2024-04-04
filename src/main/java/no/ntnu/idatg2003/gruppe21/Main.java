@@ -3,12 +3,10 @@ package no.ntnu.idatg2003.gruppe21;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.logging.Logger;
-import java.util.logging.Level;
 
 public class Main {
-    private static final Logger logger = Logger.getLogger(Main.class.getName());
-
+    private static final String AFFINE_PATH = "/TxtForGame/Affine2D.csv";
+    private static final String JULIA_PATH = "/TxtForGame/Julia.csv";
     public static void main(String[] args) throws IOException {
         ChaosGameFileHandler fileHandler = new ChaosGameFileHandler();
         ChaosGame game = null;
@@ -17,48 +15,52 @@ public class Main {
         String input;
 
         while (true) {
-            logger.info("1. Read description from file");
-            logger.info("2. Write description to file");
-            logger.info("3. Run a given number of iterations");
-            logger.info("4. Print ASCII fractal to console");
-            logger.info("5. Exit");
-            logger.info("Enter your choice: ");
+            System.out.println("1. Read description from file");
+            System.out.println("2. Write description to file");
+            System.out.println("3. Run a given number of iterations");
+            System.out.println("4. Print ASCII fractal to console");
+            System.out.println("5. Exit");
+            System.out.println("Enter your choice: ");
             input = reader.readLine();
 
             switch (input) {
                 case "1":
                     try {
-                        game = new ChaosGameFileHandler(fileHandler.readFromFile(fileHandler.getDefaultFilePath()), 80, 80);
-                        logger.info("Description read from file successfully.");
+                        game = new ChaosGame(fileHandler.readFromFile(AFFINE_PATH), 80, 80);
+                        System.out.println("Affine success.");
+                        fileHandler.readFromFile(JULIA_PATH);
+                        System.out.println("Julia success.");
+                        fileHandler.readFromFile("/NewFiles/testfil.csv");
+                        System.out.println("testfil success.");
                     } catch (IOException e) {
-                        logger.log(Level.SEVERE, "Error reading from file: ", e);
+                        System.err.println("Error reading from file: " + e);
                     }
                     break;
                 case "2":
                     if (game != null) {
                         try {
-                            fileHandler.writeToFile(game.getDescription(), fileHandler.getDefaultFilePath());
-                            logger.info("Description written to file successfully.");
+                            fileHandler.writeToFile(game.getDescription(), "testfil.csv");
+                            System.out.println("Description written to file successfully.");
                         } catch (IOException e) {
-                            logger.log(Level.SEVERE, "Error writing to file: ", e);
+                            System.err.println("Error writing to file: " + e);
                         }
                     } else {
-                        logger.warning("No game description available.");
+                        System.out.println("No game description available.");
                     }
                     break;
                 case "3":
                     if (game != null) {
-                        logger.info("Enter number of iterations: ");
+                        System.out.println("Enter number of iterations: ");
                         int iterations = Integer.parseInt(reader.readLine());
                         game.runSteps(iterations);
-                        logger.info("Iterations run successfully.");
+                        System.out.println("Iterations run successfully.");
                     } else {
-                        logger.warning("No game description available.");
+                        System.out.println("No game description available.");
                     }
                     break;
                 case "4":
                     if (game != null) {
-                        logger.info("Printing ASCII fractal...");
+                        System.out.println("Printing ASCII fractal...");
                         boolean[][] grid = game.getGrid();
                         for (int i = 0; i < grid.length; i++) {
                             for (int j = 0; j < grid[i].length; j++) {
@@ -71,14 +73,14 @@ public class Main {
                             System.out.println();
                         }
                     } else {
-                        logger.warning("No game description available.");
+                        System.out.println("No game description available.");
                     }
                     break;
                 case "5":
-                    logger.info("Exiting...");
+                    System.out.println("Exiting...");
                     return;
                 default:
-                    logger.warning("Invalid choice. Please enter a number between 1 and 5.");
+                    System.out.println("Invalid choice. Please enter a number between 1 and 5.");
             }
         }
     }

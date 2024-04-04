@@ -1,7 +1,5 @@
 package no.ntnu.idatg2003.gruppe21;
 
-import no.ntnu.idatg2003.gruppe21.ChaosCanvas;
-import no.ntnu.idatg2003.gruppe21.ChaosGameDescription;
 import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
 import no.ntnu.idatg2003.gruppe21.transform.Transform2D;
 
