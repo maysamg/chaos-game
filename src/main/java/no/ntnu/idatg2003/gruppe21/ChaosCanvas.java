@@ -1,39 +1,3 @@
-
-
-package no.ntnu.idatg2003.gruppe21;
-
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
-import no.ntnu.idatg2003.gruppe21.math_classes.Matrix2x2;
-import no.ntnu.idatg2003.gruppe21.transform.AffineTransform2D;
-
-public class ChaosCanvas {
-    private int[][] canvas;
-    private int width;
-    private int height;
-    private Vector2D minCoords;
-    private Vector2D maxCoords;
-    private AffineTransform2D transformCoordsToIndices;
-    private boolean[][] grid;
-
-    public ChaosCanvas(int width, int height, Vector2D minCoords, Vector2D maxCoords) {
-        this.grid = new boolean[width][height];
-        this.width = width;
-        this.height = height;
-        this.canvas = new int[width][height];
-        this.minCoords = minCoords;
-        this.maxCoords = maxCoords;
-
-        double scaleX = (width - 1) / (maxCoords.getX0() - minCoords.getX0());
-        double scaleY = (height - 1) / (maxCoords.getX1() - minCoords.getX1());
-        double translateX = -minCoords.getX0();
-        double translateY = -minCoords.getX1();
-
-        Matrix2x2 matrix = new Matrix2x2(scaleX, 0, 0, scaleY);
-        Vector2D vector = new Vector2D(translateX, translateY);
-        this.transformCoordsToIndices = new AffineTransform2D(matrix, vector);
-    }
-
-/*
 package no.ntnu.idatg2003.gruppe21;
 
 import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
@@ -65,9 +29,13 @@ public class ChaosCanvas {
         this.transformCoordsToIndices = new AffineTransform2D(scaleX, 0, 0, scaleY, translateX, translateY);
 
 
-    }
 
- */
+
+
+
+
+
+    }
 
     public void putPixel(Vector2D point) {
         Vector2D index = transformCoordsToIndices.transform(point);
