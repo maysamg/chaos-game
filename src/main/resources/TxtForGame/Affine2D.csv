@@ -1,0 +1,6 @@
+Affine2D # Type transform
+0, 0 # Nede til venstre
+1, 1 # Øverst til høyre
+.5, 0, 0, .5, 0, 0 # 1. transformasjon (a00, a01, a10, a11, b0, b1)
+.5, 0, 0, .5, .25, .5 # 2. transformasjon
+.5, 0, 0, .5, .5, 0 # 3. transformasjon

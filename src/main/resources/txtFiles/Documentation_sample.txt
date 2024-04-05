@@ -1,0 +1,111 @@
+
+
+method description
+     /**
+     *   <h3><u>method title</u></h3>
+     * <p>This class represents </p>
+     * <i> some explanations </i>
+     *
+     *
+     *<p><b>Usage:</b>
+     * <p>
+     *
+     * </p>
+
+---------------------------------------------------------------------------------------------------------------------
+class description
+
+/**
+ * <h2> class</h2>
+ * <p>represent.</p>
+ * <p><b>Usage:</b></p>
+ * <pre>
+ *
+ * </pre>
+ */
+
+---------------------------------------------------------------------------------------------------------------------
+example:
+
+     <h2>AffineTransformation</h2>
+      *  <p>This class represents linear transformations </p>
+      *  The class deals with linear transformations and considers all linear operations such as:
+      *  rotation, scaling, skewing and translation.
+      *
+      * <p><b>Mathematical explanation:</b>
+      * <p>
+      * An affine transformation is any transformation that preserves collinearity
+      * (i.e., all points lying on a line initially still lie on a line after transformation) and ratios of distances
+      * (e.g., the midpoint of a line segment remains the midpoint after transformation).
+      * In this sense, affine indicates a special class of projective transformations that do not move any objects from
+      * the affine space R^3 to the plane at infinity or conversely. .</p>
+      *  See link for more information about Affine Transformations
+      *  <href=<a href="https://mathworld.wolfram.com/AffineTransformation.html"> At Wolfram Alpha </a>>
+      *<p><b>Usage:</b>
+      * this class implements transform2D interface for beeing able to use matrix and vector for the transformation
+      * this is expressed in matrix multiplication and translation through vector addition
+      * </p>
+
+
+      <i><>
+
+      <a href="https://example.com">Visit Example.com</a>   # lenker til andre nettsider
+
+
+
+      <img src="image.jpg" alt="Description of the image" />   # legge til bilder
+---------------------------------------------------------------------------------------------------------------------
+      <ol>
+        <li>List item 1</li>
+        <li>List item 2</li>
+      </ol>
+      # lister
+      ------------------------------------------------------------------------------------------------------------------
+        <ul>
+            <li>List item 1</li>
+            <li>List item 2</li>
+        </ul>
+        # lister
+        ---------------------------------------------------------------------------------------------------------------
+        <h1>This is a heading level 1</h1>
+        <h2>This is a heading level 2</h2>
+        <h3>This is a heading level 3</h3>
+        <h4>This is a heading level 4</h4>
+        <h5>This is a heading level 5</h5>
+        <h6>This is a heading level 6</h6>
+
+        # forskjellige overskrifter
+        ---------------------------------------------------------------------------------------------------------------
+
+        <p>This is a paragraph of text.</p>
+        # paragrafer/avsnitt
+        ---------------------------------------------------------------------------------------------------------------
+        <p>This is <b>bold</b> and this is <i>italic</i>.</p>
+        # bold og italic /fet og kursiv
+        ---------------------------------------------------------------------------------------------------------------
+        <table>
+          <tr>
+            <th>Header 1</th>
+            <th>Header2</th>
+          </tr>
+          <tr>
+            <td>Cell 1</td>
+            <td>Cell 2</td>
+          </tr>
+          <tr>
+            <td>Cell 3</td>
+            <td>Cell 4</td>
+          </tr>
+        </table>
+           # tabell
+       ---------------------------------------------------------------------------------------------------------------
+       # formatering for kode
+
+         <pre>
+          <code>
+          public class MyClass {
+             public static void main(String[] args) {
+                System.out.println("Hello, World!");
+             }
+          }
+          </code>
