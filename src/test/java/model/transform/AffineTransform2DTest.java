@@ -1,7 +1,8 @@
-package no.ntnu.idatg2003.gruppe21.transform;
+package model.transform;
 
-import no.ntnu.idatg2003.gruppe21.math_classes.Matrix2x2;
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Matrix2x2;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.transform.AffineTransform2D;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 //inspired by ChatGPT

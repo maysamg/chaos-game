@@ -1,0 +1,95 @@
+/* Generelt utseende */
+.root {
+    -fx-font-family: 'Arial';
+    -fx-base: #8243bd;
+    -fx-background-color: #9364c0;
+}
+
+/* Menylinje styling */
+.menu-bar {
+    -fx-background-color: #9d3a3a;
+    -fx-text-fill: #cc2323;
+}
+
+.menu {
+    -fx-text-fill: #8243bd;
+}
+
+.menu-item {
+    -fx-text-fill: #c41b1b;
+}
+
+
+
+/* FractalDisplay styling */
+#fractal-display {
+    -fx-background-color: #aaffcc;
+
+    -fx-border-image-width: 10px;
+    -fx-border-color: Black;
+}
+
+/* =========================================================
+MenuBarPanel styling
+ ===========================================================*/
+#menu-bar-panel {
+    -fx-font-family: "Goudy Old Style";
+    -fx-background-color: rgb(2, 17, 5);
+    -fx-border-width: 10px;
+    -fx-border-color: black;
+}
+#saveFractalBtn {
+    -fx-background-color: transparent;
+}
+
+#loadFractalBtn {
+    -fx-background-color: transparent;
+    -fx-text-fill: red;
+
+}
+#newFractalBtn{
+-fx-background-color: transparent;
+}
+/* =========================================================
+MenuBarPanel styling ENDS
+ ===========================================================*/
+/*================================================================
+ ToolPanel styling
+ ===================================================================*/
+#tool-panel {
+    /* Legg til dine egne stiler her */
+}
+/* Slider styling */
+.slider {
+    -fx-control-inner-background: #b3cde0;
+    -fx-font-size: 12px;
+    -fx-tick-label-fill: #2d2d2d;
+}
+
+/* Slider label styling */
+.slider-label {
+    -fx-text-fill: #2d2d2d;
+}
+
+/* Slider verdiboks styling */
+.value-label {
+    -fx-background-color: #f0f0f0;
+    -fx-border-color: #333;
+    -fx-padding: 3px;
+    -fx-font-size: 10px;
+}
+
+/* Slider-boks styling */
+.slider-box {
+    -fx-spacing: 5px;
+    -fx-alignment: center;
+}
+/*================================================================
+ ToolPanel styling ENDS
+ ===================================================================*/
+
+/* FractalCanvas styling */
+.fractal-canvas {
+    -fx-background-color: #cebde8;
+    /* Legg til dine egne stiler her */
+}

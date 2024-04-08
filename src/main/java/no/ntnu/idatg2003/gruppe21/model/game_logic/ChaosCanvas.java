@@ -1,7 +1,7 @@
-package no.ntnu.idatg2003.gruppe21;
+package no.ntnu.idatg2003.gruppe21.model.game_logic;
 
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
-import no.ntnu.idatg2003.gruppe21.transform.AffineTransform2D;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.transform.AffineTransform2D;
 
 public class ChaosCanvas {
     private int[][] canvas;
@@ -27,11 +27,6 @@ public class ChaosCanvas {
         double translateY = -minCoords.getX1();
 
         this.transformCoordsToIndices = new AffineTransform2D(scaleX, 0, 0, scaleY, translateX, translateY);
-
-
-
-
-
 
 
 

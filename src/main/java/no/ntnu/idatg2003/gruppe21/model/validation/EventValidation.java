@@ -1,4 +1,4 @@
-package no.ntnu.idatg2003.gruppe21.validation;
+package no.ntnu.idatg2003.gruppe21.model.validation;
 
 /**
  * <h2>EventValidation class</h2>

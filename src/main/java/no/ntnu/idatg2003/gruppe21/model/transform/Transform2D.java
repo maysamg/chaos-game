@@ -1,6 +1,6 @@
-package no.ntnu.idatg2003.gruppe21.transform;
+package no.ntnu.idatg2003.gruppe21.model.transform;
 
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
 
 /**
  * <h2>Transform2D interface</h2>

@@ -1,4 +1,4 @@
-package no.ntnu.idatg2003.gruppe21.math_classes;
+package no.ntnu.idatg2003.gruppe21.model.math_classes;
 /**
  * <h2>Matrix2x2 class</h2>
  *  <p>This class represent <u>Vector2D</u>

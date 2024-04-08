@@ -1,12 +1,13 @@
-package no.ntnu.idatg2003.gruppe21.transform;
+package no.ntnu.idatg2003.gruppe21.model.transform;
 
-import no.ntnu.idatg2003.gruppe21.math_classes.Matrix2x2;
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
 /*
 This code has been modified with the help from ChatGPT for help with mathematical expressions
  there is also used copilot for documentation. other resources are DeepL.com for translation
  */
 
+
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Matrix2x2;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
 
 /**
  * <h2>AffineTransformation</h2>

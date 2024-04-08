@@ -1,12 +1,12 @@
 package no.ntnu.idatg2003.gruppe21;
 
 
-import no.ntnu.idatg2003.gruppe21.*;
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
-import no.ntnu.idatg2003.gruppe21.math_classes.Complex;
-import no.ntnu.idatg2003.gruppe21.transform.AffineTransform2D;
-import no.ntnu.idatg2003.gruppe21.transform.JuliaTransform;
-import no.ntnu.idatg2003.gruppe21.transform.Transform2D;
+import no.ntnu.idatg2003.gruppe21.model.game_logic.ChaosGameDescription;
+import no.ntnu.idatg2003.gruppe21.model.game_logic.ChaosGameFileHandler;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Complex;
+import no.ntnu.idatg2003.gruppe21.model.transform.AffineTransform2D;
+import no.ntnu.idatg2003.gruppe21.model.transform.JuliaTransform;
+import no.ntnu.idatg2003.gruppe21.model.transform.Transform2D;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

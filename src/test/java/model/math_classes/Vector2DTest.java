@@ -1,6 +1,7 @@
-package no.ntnu.idatg2003.gruppe21.math_classes;
+package model.math_classes;
 
 <<<<<<< HEAD
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

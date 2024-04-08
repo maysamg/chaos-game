@@ -1,7 +1,7 @@
-package no.ntnu.idatg2003.gruppe21;
+package no.ntnu.idatg2003.gruppe21.model.game_logic;
 
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
-import no.ntnu.idatg2003.gruppe21.transform.Transform2D;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.transform.Transform2D;
 
 import java.util.List;
 

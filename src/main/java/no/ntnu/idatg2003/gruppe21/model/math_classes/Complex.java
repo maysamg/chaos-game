@@ -1,4 +1,4 @@
-package no.ntnu.idatg2003.gruppe21.math_classes;
+package no.ntnu.idatg2003.gruppe21.model.math_classes;
 
 /**
  * <h2>Complex Class</h2>

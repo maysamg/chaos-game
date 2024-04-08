@@ -1,5 +1,8 @@
 package no.ntnu.idatg2003.gruppe21;
 
+import no.ntnu.idatg2003.gruppe21.model.game_logic.ChaosGame;
+import no.ntnu.idatg2003.gruppe21.model.game_logic.ChaosGameFileHandler;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;

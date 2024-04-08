@@ -1,8 +1,9 @@
-package no.ntnu.idatg2003.gruppe21.transform;
+package model.transform;
 
 <<<<<<< HEAD
-import no.ntnu.idatg2003.gruppe21.math_classes.Complex;
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Complex;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.transform.JuliaTransform;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -43,8 +44,8 @@ class JuliaTransformTest {
 =======
 import org.junit.jupiter.api.BeforeEach;
 
-import no.ntnu.idatg2003.gruppe21.math_classes.Complex;
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
+import Complex;
+import Vector2D;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

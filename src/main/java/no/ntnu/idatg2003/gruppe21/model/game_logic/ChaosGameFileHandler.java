@@ -1,10 +1,10 @@
-package no.ntnu.idatg2003.gruppe21;
+package no.ntnu.idatg2003.gruppe21.model.game_logic;
 
-import no.ntnu.idatg2003.gruppe21.math_classes.Vector2D;
-import no.ntnu.idatg2003.gruppe21.math_classes.Complex;
-import no.ntnu.idatg2003.gruppe21.transform.AffineTransform2D;
-import no.ntnu.idatg2003.gruppe21.transform.JuliaTransform;
-import no.ntnu.idatg2003.gruppe21.transform.Transform2D;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
+import no.ntnu.idatg2003.gruppe21.model.math_classes.Complex;
+import no.ntnu.idatg2003.gruppe21.model.transform.AffineTransform2D;
+import no.ntnu.idatg2003.gruppe21.model.transform.JuliaTransform;
+import no.ntnu.idatg2003.gruppe21.model.transform.Transform2D;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -167,50 +167,8 @@ public class ChaosGameFileHandler {
             }
         }
     }
-
+// TODO: lage en filhandler som viser  filer fra directory
+    //TODO: lage en filhandler som lar bruker skrive navn til fil som skal lagres.
 }
 
-
-/*
-    public void writeToFile(ChaosGameDescription description, String resourcePath) throws IOException {
-        URL resourceUrl = getClass().getResource(resourcePath);
-        if (resourceUrl == null) {
-            throw new FileNotFoundException("Resource not found: " + resourcePath);
-        }
-        Path path = Paths.get(resourceUrl.toURI());
-
-        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
-            // Skriv transformasjonstypen
-            String transformType = description.getTransforms().get(0) instanceof AffineTransform2D ? "Affine2D" : "Julia";
-            writer.write(transformType);
-            writer.newLine();
-
-            // Skriv koordinatene for nedre venstre hjørne
-            writer.write(description.getMinCoords().getX0() + ", " + description.getMinCoords().getX1());
-            writer.newLine();
-
-            // Skriv koordinatene for øvre høyre hjørne
-            writer.write(description.getMaxCoords().getX0() + ", " + description.getMaxCoords().getX1());
-            writer.newLine();
-
-            // Skriv alle transformasjonene
-            for (Transform2D transform : description.getTransforms()) {
-                if (transform instanceof AffineTransform2D) {
-                    AffineTransform2D affine = (AffineTransform2D)transform;
-                    writer.write(affine.getA() + ", " + affine.getB() + ", " +
-                            affine.getC() + ", " + affine.getD() + ", " +
-                            affine.getE() + ", " + affine.getF());
-                    writer.newLine();
-                } else if (transform instanceof JuliaTransform) {
-                    JuliaTransform julia = (JuliaTransform) transform;
-                    writer.write(julia.getPoint().getRealPart() + ", " + julia.getPoint().getImaginaryPart());
-                    writer.newLine();
-                }
-            }
-        } catch (URISyntaxException e) {
-            throw new IOException("Invalid URL for the resource path", e);
-        }
-    }
-*/
-// Eventuelle andre hjelpemetoder eller logikk kan legges her
 
