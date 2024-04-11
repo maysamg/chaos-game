@@ -88,7 +88,7 @@ public class MenuBarPanel extends VBox {
         });
 
     }
-/*
+
     private ChaosGameDescription createChaosGameDescription(String selectedFractal) {
         switch (selectedFractal) {
             case "Sierpinski Triangle":
@@ -102,28 +102,18 @@ public class MenuBarPanel extends VBox {
         }
     }
 
- */
 
+
+    // Trinn 1: Opprett en metode for å opprette en ny fraktal
     private void createNewFractal(String fractalType) {
-        ChaosGameDescription description;
-        switch (fractalType) {
-            case "Sierpinski Triangle":
-                description = ChaosGameDescriptionFactory.createSierpinskiTriangle();
-                break;
-            case "Barnsley Fern":
-                description = ChaosGameDescriptionFactory.createBarnsleyFern();
-                break;
-            case "Julia Set":
-                description = ChaosGameDescriptionFactory.createJuliaSet(new Vector2D(0, 0)); // Du kan endre Vector2D-verdien basert på dine behov
-                break;
-            default:
-                throw new IllegalStateException("Unexpected value: " + fractalType);
-        }
+        ChaosGameDescription description = createChaosGameDescription(fractalType);
         chaosGame = new ChaosGame(description, (int) fractalCanvas.getWidth(), (int) fractalCanvas.getHeight());
         chaosGame.runSteps(10000); // Kjør 10000 steg i kaosspillet
         fractalCanvas.updateChaosGame(chaosGame); // Oppdater FractalCanvas med det nye ChaosGame-objektet
-        updateFractalCanvas();
+        fractalDisplay.displayFractal((WritableImage) fractalCanvas.getImageView().getImage()); // Oppdater FractalDisplay med det nye bildet
     }
+
+// Trinn 2: Legg til en hendelsesbehandler for hvert MenuItem
 
     private void saveFractal() {
         try {
