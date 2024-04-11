@@ -20,18 +20,19 @@ public class ChaosGameGUI extends Application {
     public void start(Stage primaryStage) {
         BorderPane root = new BorderPane();
 
-        // Fraktalvisningsområde
         fractalCanvas = new FractalCanvas();
+        fractalCanvas.setDrawOnCanvas(true);
         fractalDisplay = new FractalDisplay(fractalCanvas);
         fractalDisplay.displayFractal((WritableImage) fractalCanvas.getImageView().getImage());
-        root.setCenter(fractalDisplay);
+
+        root.setCenter(fractalDisplay); // Legg til FractalDisplay i midten av BorderPane
 
         // Verktøypanel
         toolPanel = new ToolPanel();
         root.setRight(toolPanel); // Setter ToolPanel på høyre side av BorderPane
 
         // Menylinje
-        menuBarPanel = new MenuBarPanel();
+        menuBarPanel = new MenuBarPanel(fractalCanvas, fractalDisplay); // Send FractalCanvas og FractalDisplay til MenuBarPanel
         root.setLeft(menuBarPanel); // Setter MenuBarPanel på toppen av BorderPane
 
         Scene scene = new Scene(root, 1000, 800);
@@ -44,5 +45,7 @@ public class ChaosGameGUI extends Application {
         launch(args);
     }
 }
+
+
 
 //TODO: legge til funksjonalitet for steps, pause og resume for å kunne være med på utviklingen av bilde

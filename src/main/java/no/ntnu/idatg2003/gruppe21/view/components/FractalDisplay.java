@@ -10,12 +10,11 @@ public class FractalDisplay extends Pane {
 
     public FractalDisplay(FractalCanvas fractalCanvas) {
         this.fractalCanvas = fractalCanvas;
-
         // Oppretter en ny ImageView for å vise fraktalbildet
         imageView = new ImageView();
 
-        // Legger til ImageView og FractalCanvas i denne Pane
-        this.getChildren().addAll(imageView, fractalCanvas);
+        // Legger til ImageView i denne Pane
+        this.getChildren().add(imageView); // Legg til imageView her
 
         // Setter CSS ID for styling
         this.setId("fractal-display");
