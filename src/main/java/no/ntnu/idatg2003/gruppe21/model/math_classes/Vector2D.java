@@ -20,58 +20,59 @@ package no.ntnu.idatg2003.gruppe21.model.math_classes;
  * <p>For more information, visit the <a href="https://example.com">official documentation</a>.</p>
  */
 public class Vector2D {
-    private double x0;
-    private double x1;
+    private double x0; // First component of the vector, typically the x-coordinate.
+    private double x1; // Second component of the vector, typically the y-coordinate.
 
     /**
-     * Constructs a new Vector2D with the given components. this method also contains verification of the input
-     * the verification is done by checking if the input is NaN or infinite.
-     * NaN means not a number and verifies if the input is a number or not which means that if the input
-     * for example is a string it will return NaN. and the same goes for infinite which means that if the input is
-     * infinite it will return infinite. this will have the effect that the input will be verified and if the input does
-     * not meet the requirements it will throw an exception.
-     * @param x0 The first component of the vector.
-     * @param x1 The second component of the vector.
-     * @throws IllegalArgumentException If the components are NaN or infinite.
+     * Constructs a new Vector2D with specified x and y components.
      *
-     *
+     * @param x0 The x-component of the vector.
+     * @param x1 The y-component of the vector.
+     * @throws IllegalArgumentException If either component is NaN or infinite, ensuring all vectors have valid numerical coordinates.
      */
     public Vector2D(double x0, double x1) {
-        if(Double.isNaN(x0) || Double.isNaN(x1) || Double.isInfinite(x0) || Double.isInfinite(x1)) {
+        if (Double.isNaN(x0) || Double.isNaN(x1) || Double.isInfinite(x0) || Double.isInfinite(x1)) {
             throw new IllegalArgumentException("The components of the vector cannot be NaN or infinite.");
-
         }
         this.x0 = x0;
         this.x1 = x1;
     }
 
-
+    /**
+     * Returns the x-component of this vector.
+     *
+     * @return The x-component of the vector.
+     */
     public double getX0() {
         return x0;
     }
 
-
+    /**
+     * Returns the y-component of this vector.
+     *
+     * @return The y-component of the vector.
+     */
     public double getX1() {
         return x1;
     }
 
     /**
-     * This method adds two vectors together.
-     * @param other The vector to be added to this vector.
+     * Adds this vector to another vector and returns the resulting vector.
+     *
+     * @param other The vector to add to this vector.
+     * @return A new Vector2D that is the sum of this vector and the other vector.
      */
     public Vector2D add(Vector2D other) {
         return new Vector2D(this.x0 + other.x0, this.x1 + other.x1);
     }
 
     /**
-     * Subtracts a vector from this vector.
-     * @param other The vector to be subtracted from this vector.
-     * @return result of the subtraction as a new Vector2D.
+     * Subtracts another vector from this vector and returns the resulting vector.
+     *
+     * @param other The vector to subtract from this vector.
+     * @return A new Vector2D that is the result of subtracting the other vector from this vector.
      */
     public Vector2D subtract(Vector2D other) {
         return new Vector2D(this.x0 - other.x0, this.x1 - other.x1);
     }
-
-
-
 }

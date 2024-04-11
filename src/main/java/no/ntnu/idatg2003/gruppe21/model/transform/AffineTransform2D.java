@@ -33,35 +33,75 @@ public class AffineTransform2D implements Transform2D {
     private Matrix2x2 matrix;
     private Vector2D vector;
 
+    /**
+     * Constructs an AffineTransform2D with specific matrix coefficients and translation coordinates.
+     * @param a00 Coefficient at row 1, column 1 of the transformation matrix.
+     * @param a01 Coefficient at row 1, column 2 of the transformation matrix.
+     * @param a10 Coefficient at row 2, column 1 of the transformation matrix.
+     * @param a11 Coefficient at row 2, column 2 of the transformation matrix.
+     * @param x0 The x component of the translation vector.
+     * @param x1 The y component of the translation vector.
+     */
     public AffineTransform2D(double a00, double a01, double a10, double a11, double x0, double x1) {
         this.matrix = new Matrix2x2(a00, a01, a10, a11);
         this.vector = new Vector2D(x0, x1);
     }
 
+    /**
+     * Gets the a00 coefficient of the matrix.
+     * @return the a00 coefficient value.
+     */
     public double getA() {
         return matrix.getA00();
     }
 
+    /**
+     * Gets the a01 coefficient of the matrix.
+     * @return the a01 coefficient value.
+     */
     public double getB() {
         return matrix.getA01();
     }
 
+    /**
+     * Gets the a10 coefficient of the matrix.
+     * @return the a10 coefficient value.
+     */
     public double getC() {
         return matrix.getA10();
     }
 
+    /**
+     * Gets the a11 coefficient of the matrix.
+     * @return the a11 coefficient value.
+     */
     public double getD() {
         return matrix.getA11();
     }
 
+    /**
+     * Gets the x component of the translation vector.
+     * @return the x component value.
+     */
     public double getE() {
         return vector.getX0();
     }
 
+    /**
+     * Gets the y component of the translation vector.
+     * @return the y component value.
+     */
     public double getF() {
         return vector.getX1();
     }
 
+    /**
+     * Applies the affine transformation to a given point. This method combines the effects of
+     * the linear transformation matrix and the translation vector to produce a new transformed point.
+     *
+     * @param point The point to be transformed.
+     * @return A new Vector2D representing the transformed point.
+     */
     @Override
     public Vector2D transform(Vector2D point) {
         return new Vector2D(
@@ -70,8 +110,6 @@ public class AffineTransform2D implements Transform2D {
         );
     }
 }
-
-
 
 
 

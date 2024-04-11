@@ -20,22 +20,21 @@ package no.ntnu.idatg2003.gruppe21.model.math_classes;
 public class Complex extends Vector2D {
 
     /**
-     * Constructs a complex number with a real and imaginary part.
-     * Here we call the superclass constructor with the real and imaginary part as arguments.
+     * Constructs a new Complex object representing a complex number with specified real and imaginary parts.
      *
-     * @param realPart     The real part of the complex number.
-     * @param imaginaryPart the imaginary part of the complex number.
+     * @param realPart     The real part of the complex number, corresponding to the 'x' component in a 2D space.
+     * @param imaginaryPart The imaginary part of the complex number, corresponding to the 'y' component in a 2D space.
      */
-
-    // has been helped by chatGPT for mathematical expressions and codes
     public Complex(double realPart, double imaginaryPart) {
         super(realPart, imaginaryPart);
     }
 
     /**
-     * calculates the square of the complex number.
+     * Calculates and returns the principal square root of this complex number.
+     * The square root of a complex number is defined here as sqrt(re^2 + im^2),
+     * where re is the real part and im is the imaginary part of the complex number.
      *
-     * @return The square of the complex number.
+     * @return A new Complex object representing the square root of this complex number.
      */
     public Complex sqrt() {
         double magnitude = Math.sqrt(Math.sqrt(getX0() * getX0() + getX1() * getX1()));
@@ -43,17 +42,23 @@ public class Complex extends Vector2D {
 
         return new Complex(magnitude * Math.cos(angle), magnitude * Math.sin(angle));
     }
-    // this method has been helped by chatGPT for mathematical expressions and codes
 
+    /**
+     * Retrieves the real part of this complex number.
+     *
+     * @return The real part of the complex number.
+     */
     public double getRealPart() {
         return getX0();
     }
 
-
+    /**
+     * Retrieves the imaginary part of this complex number.
+     *
+     * @return The imaginary part of the complex number.
+     */
     public double getImaginaryPart() {
         return getX1();
     }
 
-
 }
-

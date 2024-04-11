@@ -23,16 +23,33 @@ import no.ntnu.idatg2003.gruppe21.model.math_classes.Vector2D;
 public class JuliaTransform implements Transform2D {
     private Complex point;
     private int c;
-
+    /**
+     * Constructs a JuliaTransform with a specified complex point and an integer.
+     * The complex point represents the constant 'c' in the Julia set formula, and the
+     * purpose of the integer parameter is unclear in this context, potentially a mistake
+     * or a placeholder for future functionality.
+     *
+     * @param point The complex constant 'c' used in the Julia set iteration.
+     * @param c An integer, the usage of which is not clear from the context.
+     */
     public JuliaTransform(Complex point, int c) {
         this.point = point;
         this.c = c;
     }
-
+    /**
+     * Returns the complex constant 'c' used in the Julia set iteration.
+     *
+     * @return The complex point representing the constant 'c'.
+     */
     public Complex getPoint() {
         return point;
     }
-
+    /**
+     * Returns the integer value associated with this transformation.
+     * The significance of this value is not specified.
+     *
+     * @return An integer value whose purpose is unclear.
+     */
     public int getC() {
         return c;
     }

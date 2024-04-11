@@ -1,33 +1,32 @@
 package no.ntnu.idatg2003.gruppe21.model.math_classes;
+
 /**
- * <h2>Matrix2x2 class</h2>
- *  <p>This class represent <u>Vector2D</u>
- *  which means that this class have the possibility to use the methods from the superclass.
- *  Complex is responsible for the complex numbers and the methods that are used to calculate the complex numbers.
- *  and save the real and imaginary part of the complex number in 2 dimentions
+ * Represents a 2x2 matrix which is often used in mathematical computations involving linear transformations
+ * in two-dimensional space. This class supports operations like matrix-vector multiplication which are essential
+ * for applications in computer graphics, physics simulations, and other fields where linear algebra is used.
  *
- *   <p><b>Usage:</b></p>
- *   <pre>
+ * <p>Each instance of Matrix2x2 holds four elements representing the coefficients of the matrix:</p>
+ * <ul>
+ *     <li>a00 - top left</li>
+ *     <li>a01 - top right</li>
+ *     <li>a10 - bottom left</li>
+ *     <li>a11 - bottom right</li>
+ * </ul>
  *
- *   </pre>
- *
- *   <p><b>Features:</b></p>
- *   <ul>
- *     <li></li>
- *     <li>Subtraction of two vectors</li>
- *     <li>Scalar multiplication</li>
- *   </ul>
+ * <p>This structure allows for basic linear transformations including rotations, scaling, and shearing.</p>
  */
 public class Matrix2x2 {
-    private double a00, a01;
-    private double a10, a11;
+    private double a00, a01; // Elements of the first row
+    private double a10, a11; // Elements of the second row
 
     /**
-     * Konstruerer en ny Matrix2x2-instans.
-     * @param a00 Elementet i første rad og første kolonne.
-     * @param a01 Elementet i første rad og andre kolonne.
-     * @param a10 Elementet i andre rad og første kolonne.
-     * @param a11 Elementet i andre rad og andre kolonne.
+     * Constructs a 2x2 matrix with explicitly specified elements. This constructor initializes the matrix
+     * with the provided values corresponding to each element in the 2x2 matrix.
+     *
+     * @param a00 the element at row 1, column 1 of the matrix
+     * @param a01 the element at row 1, column 2 of the matrix
+     * @param a10 the element at row 2, column 1 of the matrix
+     * @param a11 the element at row 2, column 2 of the matrix
      */
     public Matrix2x2(double a00, double a01, double a10, double a11) {
         this.a00 = a00;
@@ -36,27 +35,48 @@ public class Matrix2x2 {
         this.a11 = a11;
     }
 
+    /**
+     * Returns the element at row 1, column 1 of the matrix.
+     *
+     * @return the double value at row 1, column 1
+     */
     public double getA00() {
         return a00;
     }
 
+    /**
+     * Returns the element at row 1, column 2 of the matrix.
+     *
+     * @return the double value at row 1, column 2
+     */
     public double getA01() {
         return a01;
     }
 
+    /**
+     * Returns the element at row 2, column 1 of the matrix.
+     *
+     * @return the double value at row 2, column 1
+     */
     public double getA10() {
         return a10;
     }
 
+    /**
+     * Returns the element at row 2, column 2 of the matrix.
+     *
+     * @return the double value at row 2, column 2
+     */
     public double getA11() {
         return a11;
     }
 
-
     /**
-     * Multipliserer denne matrisen med en Vector2D.
-     * @param vector Vektoren som skal multipliseres med matrisen.
-     * @return Resultatet av multiplikasjonen som en ny Vector2D.
+     * Multiplies this matrix by a specified {@link Vector2D} object and returns the resulting {@link Vector2D} object.
+     * This method is used to apply the linear transformation defined by this matrix to a two-dimensional vector.
+     *
+     * @param vector the Vector2D to be multiplied by this matrix
+     * @return a new Vector2D that is the result of multiplying this matrix by the specified vector
      */
     public Vector2D multiply(Vector2D vector) {
         return new Vector2D(
@@ -64,7 +84,4 @@ public class Matrix2x2 {
                 a10 * vector.getX0() + a11 * vector.getX1()
         );
     }
-    //TODO: Spør om metoden er riktig implementert
-
-    // Andre metoder for matriseoperasjoner kan legges til her, som for eksempel determinant, invers, addisjon, subtraksjon, etc.
 }
