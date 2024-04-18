@@ -16,7 +16,7 @@ public class ChaosGame {
 
     public ChaosGame(ChaosGameDescription description, int width, int height) {
         this.canvas = new ChaosCanvas(width, height, description.getMinCoords(), description.getMaxCoords());
-        this.description = description;
+       this.description = description;
         this.currentPoint = new Vector2D(0, 0); // Initialize to (0,0)
         this.random = new Random();
         this.observers = new ArrayList<>(); // Initialize the list of observers
